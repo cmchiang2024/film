@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Digital Partner — Film Scanning & Photo Restoration</title>
+<meta name="description" content="Digital Partner — Professional film scanning, photo digitising and restoration services in Hong Kong. Preserve memories in premium digital quality." />
+<meta property="og:title" content="Digital Partner — Film Scanning & Photo Restoration" />
+<meta property="og:description" content="Preserve memories in premium digital quality." />
+<meta property="og:image" content="assets/images/card.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0f;
+  --bg-2:#111119;
+  --ink:#f4f1ea;
+  --ink-dim:#a9a498;
+  --gold:#d9b26a;
+  --gold-2:#f2d79a;
+  --accent:#b7f0d4;
+  --line:rgba(244,241,234,.14);
+  --line-strong:rgba(244,241,234,.28);
+  --radius:22px;
+  --serif:'Fraunces', 'Noto Serif TC', serif;
+  --sans:'Inter','Noto Sans TC','Noto Sans SC', system-ui, sans-serif;
+}
+html[data-lang="tc"] body,html[data-lang="sc"] body{--sans:'Noto Sans TC','Inter',system-ui,sans-serif;}
+html[data-lang="sc"] body{--sans:'Noto Sans SC','Inter',system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* Grain + gradient background */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(1200px 800px at 10% -10%, rgba(217,178,106,.18), transparent 60%),
+    radial-gradient(900px 700px at 110% 10%, rgba(183,240,212,.10), transparent 55%),
+    radial-gradient(700px 600px at 50% 120%, rgba(217,178,106,.12), transparent 60%),
+    linear-gradient(180deg,#0a0a0f 0%,#0b0b12 50%,#08080d 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.85 0 0 0 0 0.75 0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- Top Bar ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 32px;
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  background:linear-gradient(180deg,rgba(11,11,15,.72),rgba(11,11,15,.2));
+  border-bottom:1px solid var(--line);
+  transition:padding .3s ease;
+}
+.nav.scrolled{padding:12px 32px;background:rgba(11,11,15,.85)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:600;letter-spacing:.02em;font-size:20px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--gold-2),var(--gold));box-shadow:0 0 24px rgba(217,178,106,.6)}
+.nav-menu{display:flex;gap:28px;align-items:center}
+.nav-menu a{font-size:14px;color:var(--ink-dim);letter-spacing:.04em;transition:color .2s;position:relative}
+.nav-menu a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.nav-menu a:hover{color:var(--ink)}
+.nav-menu a:hover::after{transform:scaleX(1)}
+.lang-switch{display:flex;gap:2px;padding:4px;border:1px solid var(--line-strong);border-radius:999px;background:rgba(255,255,255,.03)}
+.lang-switch button{padding:6px 12px;font-size:12px;color:var(--ink-dim);border-radius:999px;letter-spacing:.05em;transition:all .25s}
+.lang-switch button.active{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#0b0b0f;font-weight:600}
+.burger{display:none;flex-direction:column;gap:5px;width:28px}
+.burger span{height:1.5px;background:var(--ink);border-radius:2px;transition:.3s}
+
+@media(max-width:900px){
+  .nav{padding:14px 20px}
+  .nav-menu{position:fixed;top:64px;left:0;right:0;flex-direction:column;background:rgba(11,11,15,.98);padding:24px;gap:20px;border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .35s ease;align-items:flex-start}
+  .nav-menu.open{transform:translateY(0)}
+  .burger{display:flex}
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:140px 24px 80px;position:relative;overflow:hidden;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid var(--line-strong);
+  border-radius:999px;font-size:12px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;
+  background:rgba(217,178,106,.06);margin-bottom:28px;
+}
+.hero-eyebrow::before{content:"";width:6px;height:6px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px var(--gold)}
+.hero h1{
+  font-family:var(--serif);font-weight:600;font-size:clamp(42px,7.5vw,108px);line-height:1.02;letter-spacing:-.02em;
+  max-width:1100px;
+}
+.hero h1 em{font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
+.hero p.lede{max-width:640px;margin-top:28px;color:var(--ink-dim);font-size:clamp(15px,1.4vw,18px);line-height:1.7}
+.hero-cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:500;letter-spacing:.02em;font-size:14px;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .3s;
+  border:1px solid var(--line-strong);will-change:transform;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#0b0b0f;border-color:transparent;box-shadow:0 12px 40px -12px rgba(217,178,106,.6)}
+.btn-primary:hover{box-shadow:0 18px 50px -10px rgba(217,178,106,.75)}
+.btn-ghost{background:rgba(255,255,255,.04)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:var(--gold)}
+
+.hero-scroll{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  font-size:11px;letter-spacing:.4em;color:var(--ink-dim);text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.hero-scroll::after{content:"";width:1px;height:44px;background:linear-gradient(180deg,var(--gold),transparent);animation:sc 2s infinite}
+@keyframes sc{0%,100%{transform:scaleY(.6);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+/* Floating hero collage */
+.hero-collage{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.hero-collage img{
+  position:absolute;border-radius:12px;object-fit:cover;filter:grayscale(.15) brightness(.85) contrast(1.05);
+  border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 80px -20px rgba(0,0,0,.6);
+  opacity:.55;
+}
+.hero-collage img:nth-child(1){width:180px;height:230px;top:14%;left:6%;transform:rotate(-8deg)}
+.hero-collage img:nth-child(2){width:160px;height:200px;top:60%;left:9%;transform:rotate(6deg)}
+.hero-collage img:nth-child(3){width:200px;height:150px;top:16%;right:7%;transform:rotate(9deg)}
+.hero-collage img:nth-child(4){width:170px;height:220px;top:56%;right:5%;transform:rotate(-6deg)}
+@media(max-width:900px){.hero-collage{display:none}}
+
+/* ---------- Sections ---------- */
+section{padding:120px 32px;position:relative}
+.container{max-width:1240px;margin:0 auto}
+.section-head{max-width:820px;margin:0 auto 72px;text-align:center}
+.section-head .eyebrow{font-size:12px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;display:inline-block}
+.section-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,64px);line-height:1.05;letter-spacing:-.015em}
+.section-head h2 em{font-style:italic;color:var(--gold-2)}
+.section-head p{margin-top:22px;color:var(--ink-dim);font-size:16px;line-height:1.75}
+
+/* ---------- Features ---------- */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature{
+  padding:36px 28px;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(160deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,background .4s;
+  position:relative;overflow:hidden;
+}
+.feature::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 200px at var(--mx,50%) var(--my,0%),rgba(217,178,106,.12),transparent 60%);opacity:0;transition:opacity .4s}
+.feature:hover{transform:translateY(-6px);border-color:var(--line-strong);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
+.feature:hover::before{opacity:1}
+.feature .num{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold);margin-bottom:20px;display:block}
+.feature h3{font-family:var(--serif);font-size:24px;font-weight:600;margin-bottom:14px}
+.feature p{color:var(--ink-dim);font-size:15px;line-height:1.7}
+@media(max-width:900px){.features{grid-template-columns:1fr}}
+
+/* ---------- Gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery-item{
+  position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:14px;cursor:pointer;
+  border:1px solid var(--line);
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s;filter:grayscale(.15) brightness(.9)}
+.gallery-item:hover img{transform:scale(1.08);filter:grayscale(0) brightness(1)}
+.gallery-item::after{
+  content:attr(data-label);position:absolute;left:14px;bottom:14px;
+  font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;
+  padding:6px 10px;border-radius:999px;background:rgba(11,11,15,.75);backdrop-filter:blur(6px);
+  opacity:0;transform:translateY(6px);transition:.35s;
+}
+.gallery-item:hover::after{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- Pricing ---------- */
+.pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.price-card{
+  padding:36px 28px;border:1px solid var(--line);border-radius:var(--radius);position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
+  transition:transform .4s,border-color .4s;
+}
+.price-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.price-card.featured{border-color:rgba(217,178,106,.5);background:linear-gradient(180deg,rgba(217,178,106,.10),rgba(255,255,255,.02))}
+.price-card .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#0b0b0f;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.price-card .range{font-size:13px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.price-card .price{font-family:var(--serif);font-size:56px;font-weight:600;line-height:1;margin-bottom:6px}
+.price-card .price small{font-size:16px;color:var(--ink-dim);font-weight:400;margin-left:4px}
+.price-card .unit{color:var(--ink-dim);font-size:13px;margin-bottom:24px}
+.price-card ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.price-card li{color:var(--ink-dim);font-size:14px;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.price-card li::before{content:"✓";color:var(--gold);flex-shrink:0}
+@media(max-width:1000px){.pricing{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.pricing{grid-template-columns:1fr}}
+
+/* ---------- Process ---------- */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:step;position:relative}
+.process::before{content:"";position:absolute;top:32px;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent);z-index:0}
+.step{position:relative;text-align:center;z-index:1}
+.step .circle{
+  width:64px;height:64px;border-radius:50%;margin:0 auto 20px;
+  background:linear-gradient(160deg,#1a1a24,#0e0e14);
+  border:1px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:22px;color:var(--gold);
+  box-shadow:0 8px 30px -8px rgba(217,178,106,.3);
+}
+.step h4{font-family:var(--serif);font-size:20px;margin-bottom:10px}
+.step p{color:var(--ink-dim);font-size:14px;line-height:1.65}
+@media(max-width:900px){.process{grid-template-columns:repeat(2,1fr)}.process::before{display:none}}
+
+/* ---------- Contact ---------- */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start}
+@media(max-width:900px){.contact-wrap{grid-template-columns:1fr}}
+.contact-info h3{font-family:var(--serif);font-size:32px;font-weight:500;margin-bottom:24px;line-height:1.15}
+.contact-info p{color:var(--ink-dim);font-size:15px;line-height:1.75;margin-bottom:28px}
+.contact-list{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+.contact-list a{
+  display:flex;align-items:center;gap:16px;padding:18px 22px;border:1px solid var(--line);border-radius:16px;
+  transition:.3s;background:rgba(255,255,255,.02);
+}
+.contact-list a:hover{border-color:var(--gold);background:rgba(217,178,106,.06);transform:translateX(4px)}
+.contact-list .ico{width:36px;height:36px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#0b0b0f;display:flex;align-items:center;justify-content:center}
+.contact-list .k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim)}
+.contact-list .v{font-family:var(--serif);font-size:18px}
+
+form.contact-form{
+  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  border:1px solid var(--line);border-radius:var(--radius);padding:36px;
+}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.field label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+.field input,.field select,.field textarea{
+  background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--ink);
+  padding:14px 16px;border-radius:12px;font:inherit;font-size:15px;
+  transition:border-color .25s,background .25s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);background:rgba(0,0,0,.5)}
+.field textarea{resize:vertical;min-height:120px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.field-row{grid-template-columns:1fr}}
+.form-submit{width:100%;justify-content:center;margin-top:10px}
+.form-note{font-size:12px;color:var(--ink-dim);margin-top:14px;text-align:center;line-height:1.6}
+.form-status{margin-top:16px;padding:14px;border-radius:12px;font-size:14px;display:none}
+.form-status.ok{display:block;background:rgba(183,240,212,.1);border:1px solid rgba(183,240,212,.3);color:var(--accent)}
+.form-status.err{display:block;background:rgba(255,120,120,.1);border:1px solid rgba(255,120,120,.3);color:#ffb0b0}
+
+/* ---------- Floating quick contact ---------- */
+.fab-wrap{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;flex-direction:column;gap:14px}
+.fab{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  box-shadow:0 15px 40px -8px rgba(0,0,0,.6);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;
+  position:relative;
+}
+.fab:hover{transform:scale(1.08) translateY(-2px);box-shadow:0 18px 50px -8px rgba(0,0,0,.7)}
+.fab.wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.fab.tel{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#0b0b0f}
+.fab .label{
+  position:absolute;right:66px;top:50%;transform:translateY(-50%) translateX(6px);
+  background:#0b0b0f;color:var(--ink);border:1px solid var(--line-strong);
+  padding:8px 14px;border-radius:999px;font-size:13px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:.25s;font-weight:500;
+}
+.fab:hover .label{opacity:1;transform:translateY(-50%) translateX(0)}
+.fab svg{width:26px;height:26px}
+.fab.wa::after{
+  content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,.5);
+  animation:ping 2s infinite;
+}
+@keyframes ping{0%{transform:scale(.9);opacity:1}80%,100%{transform:scale(1.4);opacity:0}}
+
+/* ---------- Footer ---------- */
+footer{padding:60px 32px 40px;border-top:1px solid var(--line);text-align:center}
+footer .brand{justify-content:center;margin-bottom:16px}
+footer p{color:var(--ink-dim);font-size:13px;letter-spacing:.04em}
+footer .foot-links{display:flex;justify-content:center;gap:24px;margin-top:20px;flex-wrap:wrap}
+footer .foot-links a{font-size:13px;color:var(--ink-dim);transition:color .2s}
+footer .foot-links a:hover{color:var(--gold)}
+
+/* ---------- Lightbox ---------- */
+.lightbox{position:fixed;inset:0;background:rgba(6,6,10,.94);backdrop-filter:blur(20px);z-index:100;display:none;align-items:center;justify-content:center;padding:32px;cursor:zoom-out}
+.lightbox.open{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lightbox img{max-width:92vw;max-height:88vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.7);cursor:default}
+.lightbox .lb-close{position:absolute;top:22px;right:26px;color:var(--ink);font-size:28px;cursor:pointer;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;border:1px solid var(--line-strong);transition:.2s}
+.lightbox .lb-close:hover{background:rgba(255,255,255,.14)}
+
+/* ---------- Reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+
+/* selection */
+::selection{background:var(--gold);color:#0b0b0f}
+</style>
+</head>
+<body>
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <a href="#home" class="brand"><span class="dot"></span><span>Digital Partner</span></a>
+  <nav class="nav-menu" id="navMenu">
+    <a href="#services" data-i18n="nav_services">Services</a>
+    <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+    <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+    <a href="#process" data-i18n="nav_process">Process</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <div class="lang-switch" role="tablist">
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="tc">繁</button>
+      <button data-lang="sc">简</button>
+    </div>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- ===== HERO ===== -->
+<main id="home">
+<section class="hero">
+  <div class="hero-collage" aria-hidden="true">
+    <img src="assets/images/gallery01/4e01ec71.jpg" alt="">
+    <img src="assets/images/gallery01/d94d2672.jpg" alt="">
+    <img src="assets/images/gallery01/b4a2e4dc.jpg" alt="">
+    <img src="assets/images/gallery01/ed86ed27.jpg" alt="">
+  </div>
+  <span class="hero-eyebrow" data-i18n="hero_eyebrow">Film Scanning · Photo Restoration · Since 2015</span>
+  <h1><span data-i18n="hero_h1_a">Bring your</span> <em data-i18n="hero_h1_em">memories</em><br><span data-i18n="hero_h1_b">back to life.</span></h1>
+  <p class="lede" data-i18n="hero_lede">Professional film-to-digital conversion and photo restoration. We turn faded negatives, forgotten slides and torn prints into archival-grade digital treasures — crafted in Hong Kong, delivered worldwide.</p>
+  <div class="hero-cta">
+    <a href="#pricing" class="btn btn-primary"><span data-i18n="hero_cta1">Get a Quote</span> →</a>
+    <a href="#gallery" class="btn btn-ghost" data-i18n="hero_cta2">View Our Work</a>
+  </div>
+  <div class="hero-scroll"><span data-i18n="scroll">Scroll</span></div>
+</section>
+
+<!-- ===== SERVICES / FEATURES ===== -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="svc_eyebrow">What We Do</span>
+      <h2 data-i18n="svc_h2">Every frame, <em>faithfully restored.</em></h2>
+      <p data-i18n="svc_p">From 35mm negatives to century-old family portraits, we combine premium scanning hardware with hand-tuned restoration to deliver a result you can print, share and pass on.</p>
+    </div>
+    <div class="features">
+      <div class="feature reveal d1"><span class="num">01</span><h3 data-i18n="f1_h">Film Scanning</h3><p data-i18n="f1_p">135, 120, 110 negatives & slides — scanned up to archival resolution with dust & scratch removal.</p></div>
+      <div class="feature reveal d2"><span class="num">02</span><h3 data-i18n="f2_h">Photo Digitising</h3><p data-i18n="f2_p">Prints, albums and postcards captured with color-managed sensors. Original tones preserved, digital ready.</p></div>
+      <div class="feature reveal d3"><span class="num">03</span><h3 data-i18n="f3_h">Photo Restoration</h3><p data-i18n="f3_p">Rips, stains, fading and missing pieces — repaired by trained retouchers, frame by frame.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery" style="padding-top:40px">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="gal_eyebrow">Portfolio</span>
+      <h2 data-i18n="gal_h2">A quiet <em>archive of moments.</em></h2>
+      <p data-i18n="gal_p">Click any image to view in full. Every piece below has been scanned and restored in our Hong Kong studio.</p>
+    </div>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="pr_eyebrow">Pricing</span>
+      <h2 data-i18n="pr_h2">Transparent, <em>volume-friendly.</em></h2>
+      <p data-i18n="pr_p">All prices in HKD. Add-on services available on request. Bulk orders receive complimentary storage and shipping.</p>
+    </div>
+    <div class="pricing">
+      <div class="price-card reveal d1">
+        <div class="range" data-i18n="pr1_r">100 – 499 items</div>
+        <div class="price">$1<small>/pc</small></div>
+        <div class="unit" data-i18n="pr_unit">per image / frame</div>
+        <ul>
+          <li data-i18n="pr1_l1">High-resolution scanning</li>
+          <li data-i18n="pr1_l2">Basic color balance</li>
+          <li data-i18n="pr1_l3">Digital delivery</li>
+        </ul>
+      </div>
+      <div class="price-card featured reveal d2">
+        <div class="tag" data-i18n="pr_popular">Popular</div>
+        <div class="range" data-i18n="pr2_r">500+ items</div>
+        <div class="price">$0.8<small>/pc</small></div>
+        <div class="unit" data-i18n="pr_unit">per image / frame</div>
+        <ul>
+          <li data-i18n="pr2_l1">Everything in tier 1</li>
+          <li data-i18n="pr2_l2">Free USB storage card</li>
+          <li data-i18n="pr2_l3">Priority processing</li>
+        </ul>
+      </div>
+      <div class="price-card reveal d3">
+        <div class="range" data-i18n="pr3_r">1,000+ items</div>
+        <div class="price">$0.7<small>/pc</small></div>
+        <div class="unit" data-i18n="pr_unit">per image / frame</div>
+        <ul>
+          <li data-i18n="pr3_l1">Everything in tier 2</li>
+          <li data-i18n="pr3_l2">Free local shipping</li>
+          <li data-i18n="pr3_l3">Dedicated project lead</li>
+        </ul>
+      </div>
+      <div class="price-card reveal d4">
+        <div class="range" data-i18n="pr4_r">Restoration</div>
+        <div class="price">$10<small>/pc</small></div>
+        <div class="unit" data-i18n="pr_unit_r">per restored image</div>
+        <ul>
+          <li data-i18n="pr4_l1">Damage & tear repair</li>
+          <li data-i18n="pr4_l2">Color revival & de-fade</li>
+          <li data-i18n="pr4_l3">Manual retouching</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="ps_eyebrow">How It Works</span>
+      <h2 data-i18n="ps_h2">Simple. <em>Careful.</em> Traceable.</h2>
+    </div>
+    <div class="process">
+      <div class="step reveal d1"><div class="circle">01</div><h4 data-i18n="s1_h">Send</h4><p data-i18n="s1_p">Drop off or courier your films, slides or photos to our studio.</p></div>
+      <div class="step reveal d2"><div class="circle">02</div><h4 data-i18n="s2_h">Scan</h4><p data-i18n="s2_p">Each frame is cleaned and scanned on professional equipment.</p></div>
+      <div class="step reveal d3"><div class="circle">03</div><h4 data-i18n="s3_h">Enhance</h4><p data-i18n="s3_p">Color, exposure and damage repair by our retouching team.</p></div>
+      <div class="step reveal d4"><div class="circle">04</div><h4 data-i18n="s4_h">Deliver</h4><p data-i18n="s4_p">Receive files via cloud, USB or a keepsake storage card.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="ct_eyebrow">Contact</span>
+      <h2 data-i18n="ct_h2">Let's <em>preserve them together.</em></h2>
+      <p data-i18n="ct_p">Message us with your project details — we usually reply within a few hours during business hours.</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <h3 data-i18n="ci_h">Talk to a real human,<br>not a bot.</h3>
+        <p data-i18n="ci_p">Whether you have 20 negatives or 20,000, we'd love to help you plan the project. Reach us on WhatsApp for the fastest reply.</p>
+        <div class="contact-list">
+          <a href="https://wa.me/85256381628?text=Hi%20Digital%20Partner%2C%20I%27d%20like%20to%20enquire%20about%20film%20scanning." target="_blank" rel="noopener">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.4A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.7 1.4h.1c6.6 0 11.9-5.4 11.9-12 0-3.2-1.2-6.2-3.4-8.4M12 21.7c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.7 9.7 0 0 1 2.3 12C2.3 6.6 6.7 2.3 12 2.3c2.6 0 5 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.8-.1 5.4-4.4 9.7-9.8 9.7m5.4-7.3c-.3-.2-1.7-.9-2-1s-.5-.1-.7.1c-.2.3-.8 1-.9 1.2s-.3.2-.6.1c-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.4.1-.6c.1-.1.3-.3.4-.5s.2-.3.3-.5c.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3"/></svg></span>
+            <div><div class="k">WhatsApp</div><div class="v">+852 5638 1628</div></div>
+          </a>
+          <a href="tel:+85256381628">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20 15.5c-1.2 0-2.5-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6L8.8 8.5c.3-.2.4-.6.2-1C8.7 6.5 8.5 5.2 8.5 4c0-.5-.5-1-1-1H4c-.5 0-1 .5-1 1 0 9.4 7.6 17 17 17 .5 0 1-.5 1-1v-3.5c0-.5-.5-1-1-1"/></svg></span>
+            <div><div class="k" data-i18n="ci_phone">Phone</div><div class="v">+852 5638 1628</div></div>
+          </a>
+          <a href="/cdn-cgi/l/email-protection#355c5b535a7551455447415b5047461b5a5b595c5b50">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5z"/></svg></span>
+            <div><div class="k">Email</div><div class="v"><span class="__cf_email__" data-cfemail="7c15121a133c180c1d0e0812190e0f52131210151219">[email&#160;protected]</span></div></div>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form reveal d2" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Web3Forms: replace ACCESS_KEY with real key from web3forms.com -->
+        <input type="hidden" name="access_key" value="REPLACE_WITH_YOUR_WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="subject" value="New enquiry from film.dpartners.online">
+        <input type="hidden" name="from_name" value="Digital Partner Website">
+        <input type="hidden" name="redirect" value="false">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cf_name" data-i18n="fm_name">Your Name</label>
+            <input id="cf_name" name="name" type="text" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="cf_phone" data-i18n="fm_phone">Phone / WhatsApp</label>
+            <input id="cf_phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf_email" data-i18n="fm_email">Email</label>
+          <input id="cf_email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="cf_service" data-i18n="fm_service">Service</label>
+          <select id="cf_service" name="service">
+            <option data-i18n="fm_s1">Film Scanning</option>
+            <option data-i18n="fm_s2">Photo Digitising</option>
+            <option data-i18n="fm_s3">Photo Restoration</option>
+            <option data-i18n="fm_s4">Other / Not sure</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf_msg" data-i18n="fm_msg">Tell us about your project</label>
+          <textarea id="cf_msg" name="message" required placeholder=""></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit"><span data-i18n="fm_send">Send Enquiry</span> →</button>
+        <div class="form-note" data-i18n="fm_note">By submitting, you agree to be contacted about your enquiry. Your details are only used to reply to you.</div>
+        <div class="form-status" id="formStatus"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== Floating quick contact ===== -->
+<div class="fab-wrap">
+  <a class="fab wa" href="https://wa.me/85256381628?text=Hi%20Digital%20Partner%2C%20I%27d%20like%20to%20enquire%20about%20film%20scanning." target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.4A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.7 1.4h.1c6.6 0 11.9-5.4 11.9-12 0-3.2-1.2-6.2-3.4-8.4M12 21.7c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.7 9.7 0 0 1 2.3 12C2.3 6.6 6.7 2.3 12 2.3c2.6 0 5 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.8-.1 5.4-4.4 9.7-9.8 9.7m5.4-7.3c-.3-.2-1.7-.9-2-1s-.5-.1-.7.1c-.2.3-.8 1-.9 1.2s-.3.2-.6.1c-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.4.1-.6c.1-.1.3-.3.4-.5s.2-.3.3-.5c.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3"/></svg>
+    <span class="label" data-i18n="fab_wa">Chat on WhatsApp</span>
+  </a>
+  <a class="fab tel" href="tel:+85256381628" aria-label="Call">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.2 0-2.5-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6L8.8 8.5c.3-.2.4-.6.2-1C8.7 6.5 8.5 5.2 8.5 4c0-.5-.5-1-1-1H4c-.5 0-1 .5-1 1 0 9.4 7.6 17 17 17 .5 0 1-.5 1-1v-3.5c0-.5-.5-1-1-1"/></svg>
+    <span class="label" data-i18n="fab_tel">Call +852 5638 1628</span>
+  </a>
+</div>
+
+<!-- ===== Lightbox ===== -->
+<div class="lightbox" id="lightbox"><span class="lb-close" id="lbClose">×</span><img id="lbImg" alt=""></div>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="brand"><span class="dot"></span><span>Digital Partner</span></div>
+  <p>© <span id="yr"></span> Digital Partner · <span data-i18n="ft_tag">Preserving memories, one frame at a time.</span></p>
+  <div class="foot-links">
+    <a href="#services" data-i18n="nav_services">Services</a>
+    <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <a href="/cdn-cgi/l/email-protection#2a43444c456a4e5a4b585e444f58590445444643444f"><span class="__cf_email__" data-cfemail="e48d8a828ba480948596908a819697ca8b8a888d8a81">[email&#160;protected]</span></a>
+  </div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ---------- i18n dictionary ----------
+const I18N = {
+  en: {
+    nav_services:"Services", nav_gallery:"Gallery", nav_pricing:"Pricing", nav_process:"Process", nav_contact:"Contact",
+    hero_eyebrow:"Film Scanning · Photo Restoration · Since 2015",
+    hero_h1_a:"Bring your", hero_h1_em:"memories", hero_h1_b:"back to life.",
+    hero_lede:"Professional film-to-digital conversion and photo restoration. We turn faded negatives, forgotten slides and torn prints into archival-grade digital treasures — crafted in Hong Kong, delivered worldwide.",
+    hero_cta1:"Get a Quote", hero_cta2:"View Our Work", scroll:"Scroll",
+    svc_eyebrow:"What We Do", svc_h2a:"Every frame, ", svc_h2em:"faithfully restored.",
+    svc_p:"From 35mm negatives to century-old family portraits, we combine premium scanning hardware with hand-tuned restoration to deliver a result you can print, share and pass on.",
+    f1_h:"Film Scanning", f1_p:"135, 120, 110 negatives & slides — scanned up to archival resolution with dust & scratch removal.",
+    f2_h:"Photo Digitising", f2_p:"Prints, albums and postcards captured with color-managed sensors. Original tones preserved, digital ready.",
+    f3_h:"Photo Restoration", f3_p:"Rips, stains, fading and missing pieces — repaired by trained retouchers, frame by frame.",
+    gal_eyebrow:"Portfolio", gal_p:"Click any image to view in full. Every piece below has been scanned and restored in our Hong Kong studio.",
+    pr_eyebrow:"Pricing", pr_p:"All prices in HKD. Add-on services available on request. Bulk orders receive complimentary storage and shipping.",
+    pr_popular:"Popular", pr_unit:"per image / frame", pr_unit_r:"per restored image",
+    pr1_r:"100 – 499 items", pr1_l1:"High-resolution scanning", pr1_l2:"Basic color balance", pr1_l3:"Digital delivery",
+    pr2_r:"500+ items", pr2_l1:"Everything in tier 1", pr2_l2:"Free USB storage card", pr2_l3:"Priority processing",
+    pr3_r:"1,000+ items", pr3_l1:"Everything in tier 2", pr3_l2:"Free local shipping", pr3_l3:"Dedicated project lead",
+    pr4_r:"Restoration", pr4_l1:"Damage & tear repair", pr4_l2:"Color revival & de-fade", pr4_l3:"Manual retouching",
+    ps_eyebrow:"How It Works",
+    s1_h:"Send", s1_p:"Drop off or courier your films, slides or photos to our studio.",
+    s2_h:"Scan", s2_p:"Each frame is cleaned and scanned on professional equipment.",
+    s3_h:"Enhance", s3_p:"Color, exposure and damage repair by our retouching team.",
+    s4_h:"Deliver", s4_p:"Receive files via cloud, USB or a keepsake storage card.",
+    ct_eyebrow:"Contact",
+    ct_p:"Message us with your project details — we usually reply within a few hours during business hours.",
+    ci_h:"Talk to a real human,<br>not a bot.",
+    ci_p:"Whether you have 20 negatives or 20,000, we'd love to help you plan the project. Reach us on WhatsApp for the fastest reply.",
+    ci_phone:"Phone",
+    fm_name:"Your Name", fm_phone:"Phone / WhatsApp", fm_email:"Email", fm_service:"Service",
+    fm_s1:"Film Scanning", fm_s2:"Photo Digitising", fm_s3:"Photo Restoration", fm_s4:"Other / Not sure",
+    fm_msg:"Tell us about your project", fm_send:"Send Enquiry",
+    fm_note:"By submitting, you agree to be contacted about your enquiry. Your details are only used to reply to you.",
+    fab_wa:"Chat on WhatsApp", fab_tel:"Call +852 5638 1628",
+    ft_tag:"Preserving memories, one frame at a time.",
+    // titles rendered separately
+    hero_h1:'Bring your <em>memories</em><br>back to life.',
+    svc_h2:'Every frame, <em>faithfully restored.</em>',
+    gal_h2:'A quiet <em>archive of moments.</em>',
+    pr_h2:'Transparent, <em>volume-friendly.</em>',
+    ps_h2:'Simple. <em>Careful.</em> Traceable.',
+    ct_h2:"Let's <em>preserve them together.</em>",
+    form_ok:"Thanks! Your message has been sent. We will reply to you shortly.",
+    form_err:"Something went wrong. Please try again or WhatsApp us directly."
+  },
+  tc: {
+    nav_services:"服務", nav_gallery:"作品", nav_pricing:"價目", nav_process:"流程", nav_contact:"聯絡",
+    hero_eyebrow:"菲林掃描 · 相片修復 · 服務由 2015 年起",
+    hero_lede:"專業菲林數碼化與相片修復服務。將褪色底片、被遺忘的幻燈片和破損相片，轉化為典藏級數碼影像 — 香港製作，全球寄送。",
+    hero_cta1:"立即查詢", hero_cta2:"觀看作品", scroll:"向下捲動",
+    svc_eyebrow:"服務範圍",
+    svc_p:"由 35mm 底片到百年家族相片，我們以專業掃描設備與人手修復，交付可以列印、分享、傳承的成品。",
+    f1_h:"菲林掃描", f1_p:"135、120、110 底片及幻燈片 — 高解像掃描，附除塵去劃痕處理。",
+    f2_h:"相片數碼化", f2_p:"相片、相簿與明信片以色彩管理的感光元件擷取，忠實保留原本色調。",
+    f3_h:"相片修復", f3_p:"撕裂、污漬、褪色與缺角 — 由專業修圖師逐張手工修復。",
+    gal_eyebrow:"作品集", gal_p:"點擊任一張圖以全屏檢視。以下作品均由本店掃描及修復。",
+    pr_eyebrow:"價目表", pr_p:"價錢以港幣計。附加服務可另議。大量訂單免費附送儲存卡及本地寄送。",
+    pr_popular:"最受歡迎", pr_unit:"每張", pr_unit_r:"每張修復",
+    pr1_r:"100 – 499 張", pr1_l1:"高解像掃描", pr1_l2:"基本色彩校正", pr1_l3:"數碼交付",
+    pr2_r:"500 張或以上", pr2_l1:"包含第一級全部", pr2_l2:"免費 USB 儲存卡", pr2_l3:"優先處理",
+    pr3_r:"1,000 張或以上", pr3_l1:"包含第二級全部", pr3_l2:"免費本地寄送", pr3_l3:"專屬項目跟進",
+    pr4_r:"相片修復", pr4_l1:"破損及撕裂修補", pr4_l2:"色彩還原及去褪色", pr4_l3:"手工精修",
+    ps_eyebrow:"服務流程",
+    s1_h:"寄件", s1_p:"親送或速遞菲林、幻燈片、相片至本店。",
+    s2_h:"掃描", s2_p:"每張經清潔後於專業設備上掃描。",
+    s3_h:"修飾", s3_p:"色彩、曝光與破損由修圖團隊處理。",
+    s4_h:"交付", s4_p:"透過雲端、USB 或紀念版儲存卡取回檔案。",
+    ct_eyebrow:"聯絡我們",
+    ct_p:"歡迎將項目詳情告知我們，辦公時間內通常數小時內回覆。",
+    ci_h:"與真人對話，<br>而非機械回覆。",
+    ci_p:"無論你有 20 張底片或 20,000 張，我們都樂意協助你規劃整個項目。WhatsApp 回覆最快。",
+    ci_phone:"電話",
+    fm_name:"你的姓名", fm_phone:"電話 / WhatsApp", fm_email:"電郵", fm_service:"服務項目",
+    fm_s1:"菲林掃描", fm_s2:"相片數碼化", fm_s3:"相片修復", fm_s4:"其他 / 未確定",
+    fm_msg:"請描述你的項目", fm_send:"提交查詢",
+    fm_note:"提交即表示同意我們就查詢與你聯絡。你的資料只會用作回覆之用。",
+    fab_wa:"WhatsApp 對話", fab_tel:"致電 +852 5638 1628",
+    ft_tag:"一格一格，守護每份回憶。",
+    hero_h1:'讓你的<em>回憶</em><br>重新綻放。',
+    svc_h2:'每一格，<em>忠實還原。</em>',
+    gal_h2:'靜靜典藏的<em>時光片段。</em>',
+    pr_h2:'透明價格，<em>越多越抵。</em>',
+    ps_h2:'簡單。<em>細心。</em>可靠。',
+    ct_h2:'一起<em>守護這些時光。</em>',
+    form_ok:"已成功送出，我們將盡快回覆你。",
+    form_err:"送出失敗，請重試或以 WhatsApp 直接聯絡。"
+  },
+  sc: {
+    nav_services:"服务", nav_gallery:"作品", nav_pricing:"价目", nav_process:"流程", nav_contact:"联络",
+    hero_eyebrow:"菲林扫描 · 相片修复 · 自 2015 年起",
+    hero_lede:"专业菲林数码化与相片修复服务。将褪色底片、被遗忘的幻灯片和破损相片，转化为典藏级数码影像 — 香港制作，全球寄送。",
+    hero_cta1:"立即查询", hero_cta2:"观看作品", scroll:"向下滚动",
+    svc_eyebrow:"服务范围",
+    svc_p:"从 35mm 底片到百年家族相片，我们以专业扫描设备与人手修复，交付可以打印、分享、传承的成品。",
+    f1_h:"菲林扫描", f1_p:"135、120、110 底片及幻灯片 — 高分辨率扫描，附除尘去划痕处理。",
+    f2_h:"相片数码化", f2_p:"相片、相册与明信片以色彩管理的感光元件采集，忠实保留原有色调。",
+    f3_h:"相片修复", f3_p:"撕裂、污渍、褪色与缺角 — 由专业修图师逐张手工修复。",
+    gal_eyebrow:"作品集", gal_p:"点击任一张图以全屏查看。以下作品均由本店扫描及修复。",
+    pr_eyebrow:"价目表", pr_p:"价格以港币计。附加服务可另议。大批订单免费附送储存卡及本地寄送。",
+    pr_popular:"最受欢迎", pr_unit:"每张", pr_unit_r:"每张修复",
+    pr1_r:"100 – 499 张", pr1_l1:"高分辨率扫描", pr1_l2:"基本色彩校正", pr1_l3:"数码交付",
+    pr2_r:"500 张或以上", pr2_l1:"包含第一级全部", pr2_l2:"免费 USB 储存卡", pr2_l3:"优先处理",
+    pr3_r:"1,000 张或以上", pr3_l1:"包含第二级全部", pr3_l2:"免费本地寄送", pr3_l3:"专属项目跟进",
+    pr4_r:"相片修复", pr4_l1:"破损及撕裂修补", pr4_l2:"色彩还原及去褪色", pr4_l3:"手工精修",
+    ps_eyebrow:"服务流程",
+    s1_h:"寄件", s1_p:"亲送或速递菲林、幻灯片、相片至本店。",
+    s2_h:"扫描", s2_p:"每张经清洁后于专业设备上扫描。",
+    s3_h:"修饰", s3_p:"色彩、曝光与破损由修图团队处理。",
+    s4_h:"交付", s4_p:"通过云端、USB 或纪念版储存卡取回文件。",
+    ct_eyebrow:"联络我们",
+    ct_p:"欢迎将项目详情告知我们，办公时间内通常数小时内回复。",
+    ci_h:"与真人对话，<br>而非机械回复。",
+    ci_p:"无论你有 20 张底片或 20,000 张，我们都乐意协助你规划整个项目。WhatsApp 回复最快。",
+    ci_phone:"电话",
+    fm_name:"你的姓名", fm_phone:"电话 / WhatsApp", fm_email:"电邮", fm_service:"服务项目",
+    fm_s1:"菲林扫描", fm_s2:"相片数码化", fm_s3:"相片修复", fm_s4:"其他 / 未确定",
+    fm_msg:"请描述你的项目", fm_send:"提交查询",
+    fm_note:"提交即表示同意我们就查询与你联络。你的资料只会用作回复之用。",
+    fab_wa:"WhatsApp 对话", fab_tel:"致电 +852 5638 1628",
+    ft_tag:"一格一格，守护每份回忆。",
+    hero_h1:'让你的<em>回忆</em><br>重新绽放。',
+    svc_h2:'每一格，<em>忠实还原。</em>',
+    gal_h2:'静静典藏的<em>时光片段。</em>',
+    pr_h2:'透明价格，<em>越多越划算。</em>',
+    ps_h2:'简单。<em>细心。</em>可靠。',
+    ct_h2:'一起<em>守护这些时光。</em>',
+    form_ok:"已成功送出，我们将尽快回复你。",
+    form_err:"送出失败，请重试或以 WhatsApp 直接联络。"
+  }
+};
+
+// ---------- Language switching ----------
+function applyLang(lang){
+  const dict = I18N[lang] || I18N.en;
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : (lang === 'tc' ? 'zh-Hant' : 'zh-Hans'));
+  // simple keys
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(dict[k] != null) el.innerHTML = dict[k];
+  });
+  // titled/rich h1 / h2s — override selectors
+  const map = [
+    ['.hero h1','hero_h1'],
+    ['#services .section-head h2','svc_h2'],
+    ['#gallery .section-head h2','gal_h2'],
+    ['#pricing .section-head h2','pr_h2'],
+    ['#process .section-head h2','ps_h2'],
+    ['#contact .section-head h2','ct_h2']
+  ];
+  map.forEach(([sel,key])=>{const el=document.querySelector(sel);if(el&&dict[key])el.innerHTML=dict[key];});
+  // active button
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-lang')===lang);
+  });
+  localStorage.setItem('dp_lang',lang);
+}
+
+document.querySelectorAll('.lang-switch button').forEach(b=>{
+  b.addEventListener('click',()=>applyLang(b.getAttribute('data-lang')));
+});
+
+const savedLang = localStorage.getItem('dp_lang');
+const initLang = savedLang || (navigator.language && navigator.language.toLowerCase().startsWith('zh')
+  ? (navigator.language.toLowerCase().includes('cn') || navigator.language.toLowerCase().includes('sg') ? 'sc' : 'tc')
+  : 'en');
+applyLang(initLang);
+
+// ---------- Gallery ----------
+const GALLERY_IDS = ['4e01ec71','d94d2672','b4a2e4dc','ed86ed27','55d1fc78','e4de2c58','e7939e3c','f3bb7918','16e162e1','49b76749','efd7bdcc','5b8a8dea'];
+const grid = document.getElementById('galleryGrid');
+GALLERY_IDS.forEach((id,i)=>{
+  const item = document.createElement('div');
+  item.className = 'gallery-item reveal d'+(i%4+1);
+  item.setAttribute('data-full','assets/images/gallery01/'+id+'_original.jpg');
+  item.setAttribute('data-label','View');
+  item.innerHTML = '<img src="assets/images/gallery01/'+id+'.jpg" alt="Restored film sample" loading="lazy">';
+  grid.appendChild(item);
+});
+
+// ---------- Lightbox ----------
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+document.getElementById('galleryGrid').addEventListener('click',e=>{
+  const item = e.target.closest('.gallery-item');
+  if(!item) return;
+  lbImg.src = item.getAttribute('data-full');
+  lb.classList.add('open');
+});
+lb.addEventListener('click',e=>{if(e.target !== lbImg) lb.classList.remove('open');});
+document.getElementById('lbClose').addEventListener('click',()=>lb.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape') lb.classList.remove('open');});
+
+// ---------- Reveal on scroll ----------
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ---------- Nav scroll + burger ----------
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);});
+const burger = document.getElementById('burger');
+const navMenu = document.getElementById('navMenu');
+burger.addEventListener('click',()=>navMenu.classList.toggle('open'));
+navMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navMenu.classList.remove('open')));
+
+// ---------- Feature card mouse spotlight ----------
+document.querySelectorAll('.feature').forEach(f=>{
+  f.addEventListener('mousemove',e=>{
+    const r=f.getBoundingClientRect();
+    f.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    f.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+
+// ---------- Contact form submit ----------
+const form = document.getElementById('contactForm');
+const status = document.getElementById('formStatus');
+form.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const lang = document.documentElement.getAttribute('data-lang') || 'en';
+  const dict = I18N[lang];
+  const btn = form.querySelector('button[type=submit]');
+  btn.disabled = true;
+  status.className = 'form-status';
+  const fd = new FormData(form);
+  try{
+    // Attempts Web3Forms; if access_key not set, fall back to mailto
+    const key = fd.get('access_key');
+    if(!key || String(key).startsWith('REPLACE_')){
+      // Fallback: open mailto with content
+      const body = `Name: ${fd.get('name')}\nEmail: ${fd.get('email')}\nPhone: ${fd.get('phone')}\nService: ${fd.get('service')}\n\n${fd.get('message')}`;
+      window.location.href = `mailto:info@dpartners.online?subject=${encodeURIComponent('Enquiry from website')}&body=${encodeURIComponent(body)}`;
+      status.className='form-status ok';
+      status.textContent = dict.form_ok;
+      form.reset();
+    } else {
+      const res = await fetch(form.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
+      const data = await res.json();
+      if(data.success){
+        status.className='form-status ok';
+        status.textContent = dict.form_ok;
+        form.reset();
+      } else { throw new Error(data.message||'fail'); }
+    }
+  } catch(err){
+    status.className='form-status err';
+    status.textContent = dict.form_err;
+  } finally { btn.disabled = false; }
+});
+
+// year
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
